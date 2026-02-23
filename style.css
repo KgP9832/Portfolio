@@ -1,0 +1,318 @@
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:#f1f1f1;
+scroll-behavior:smooth;
+overflow-x:hidden;
+position:relative;
+}
+
+/* ================= RUNNING ANIMATED BORDER ================= */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+padding:6px;
+background:linear-gradient(270deg,#00f5ff,#ff00ff,#00f5ff,#ff00ff,#00f5ff);
+background-size:400% 400%;
+animation:runningBorder 10s linear infinite;
+z-index:9999;
+pointer-events:none;
+
+-webkit-mask:
+linear-gradient(#000 0 0) content-box,
+linear-gradient(#000 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+
+box-shadow:
+0 0 25px rgba(0,245,255,0.5),
+0 0 40px rgba(255,0,255,0.4);
+}
+
+@keyframes runningBorder{
+0%{background-position:0% 50%;}
+100%{background-position:400% 50%;}
+}
+
+/* ================= HEADER ================= */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+background:rgba(15,12,41,0.9);
+backdrop-filter:blur(12px);
+z-index:1000;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+nav a{
+color:#ccc;
+margin-left:20px;
+text-decoration:none;
+transition:0.3s;
+font-size:15px;
+}
+
+nav a:hover{
+color:#00f5ff;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+padding:100px 10%;
+}
+
+section:first-of-type{
+padding-top:150px;
+}
+
+/* ================= FLOATING SECTION TITLES ================= */
+
+.section-title{
+text-align:center;
+margin-bottom:50px;
+font-size:34px;
+font-weight:600;
+letter-spacing:1px;
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+-webkit-background-clip:text;
+color:transparent;
+display:inline-block;
+position:relative;
+animation:floatTitle 4s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+0%{ transform:translateY(0); }
+50%{ transform:translateY(-8px); }
+100%{ transform:translateY(0); }
+}
+
+.section-title::after{
+content:"";
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:-10px;
+width:60%;
+height:3px;
+border-radius:5px;
+background:linear-gradient(90deg,#00f5ff,#ff00ff);
+box-shadow:0 0 15px #00f5ff;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+text-align:center;
+}
+
+.profile-img{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #00f5ff;
+box-shadow:0 0 30px #00f5ff;
+margin-bottom:25px;
+animation:floatImage 4s ease-in-out infinite;
+}
+
+@keyframes floatImage{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+.hero span{
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:10px 25px;
+border-radius:30px;
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+color:white;
+text-decoration:none;
+transition:0.3s;
+font-weight:500;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #ff00ff;
+}
+
+/* ================= CARD STYLE ================= */
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+margin:20px 0;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px #00f5ff;
+}
+
+/* ================= EDUCATION ================= */
+
+.edu-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.edu-year{
+font-size:18px;
+font-weight:bold;
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* ================= SKILLS ================= */
+
+.skill{
+margin:25px 0;
+}
+
+.progress{
+height:10px;
+background:#444;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress div{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#00f5ff,#ff00ff);
+transition:2s;
+}
+
+/* ================= CERTIFICATIONS ================= */
+
+.cert-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.cert-card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:0.4s;
+}
+
+.cert-card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 25px #ff00ff;
+}
+
+.cert-btn{
+display:inline-block;
+margin-top:15px;
+padding:8px 18px;
+border-radius:25px;
+background:linear-gradient(45deg,#00f5ff,#ff00ff);
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.cert-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px #00f5ff;
+}
+
+/* ================= SOCIAL SIDEBAR ================= */
+
+.social-sidebar{
+position:fixed;
+top:50%;
+left:15px;
+transform:translateY(-50%);
+display:flex;
+flex-direction:column;
+gap:18px;
+z-index:1000;
+}
+
+.social-sidebar a{
+width:45px;
+height:45px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+color:white;
+font-size:18px;
+text-decoration:none;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.social-sidebar a:hover{
+transform:translateX(8px) scale(1.15);
+box-shadow:0 0 20px #00f5ff;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+font-size:14px;
+color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+nav{ display:none; }
+.social-sidebar{ display:none; }
+section{ padding:80px 8%; }
+.profile-img{ width:150px; height:150px; }
+.section-title{ font-size:26px; }
+.edu-row{ flex-direction:column; align-items:flex-start; }
+}
